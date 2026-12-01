@@ -2,9 +2,9 @@
 
 # My name is Eliza
 
-Im a **Cybersecurity Analyst** focused on building SIEMs, detection engineering, threat intelligence, threat hunting and digital forensics.
+Im a **Cybersecurity Analyst** focused on building SIEMs, detection engineering, threat intelligence, threat hunting, vulnerability management, and digital forensics.
 
-I work across IT and OT environments, and outside of work I run a home SOC lab where I build, test and tune detections end to end: from raw Sysmon telemetry, to an alert on my phone, to an investigation with evidence and a written verdict.
+I work across IT and OT environments and outside of work I run a home SOC lab where I build, test and tune detections end to end. From raw Sysmon telemetry, to an alert on my phone, to an investigation with evidence and a written verdict.
 
 - 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, and now DFIR-IRIS for case management
 - 🌱 I'm currently learning offensive basics (eJPT), so I can test my detections against the real thing
