@@ -21,7 +21,7 @@ Write-ups from my lab, with the identifying details removed. Each one covers wha
 | --- | --- |
 | [Wazuh Alert Tuning: Method and Case Studies](https://github.com/eliza-commit5/Wazuh-Alert-Tuning-Method-and-Case-Studies/blob/main/README.md) | Cutting alert noise without creating blind spots: an evidence-first tuning method, six real investigations, and why total alert volume is the wrong metric |
 | DFIR-IRIS Case Management Workflow | High-severity Wazuh alerts now route into a case management platform through a custom integration with evidence from live response attached to every verdict |
-| Action1 Automated Patch Management | OS and third-party updates pushed to every Windows, Mac, and Linux endpoint on a daily update ring, with the agent rolled out through Velociraptor and results checked against Wazuh vulnerability detection |
+| Action1 Automated Patch Management | OS and third-party updates pushed to every Windows, Mac, and Linux endpoint on a daily update ring, with results checked against Wazuh vulnerability detection |
 
 **Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Velociraptor (live response and hunting) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
 
