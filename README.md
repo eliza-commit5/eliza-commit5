@@ -9,7 +9,7 @@ I work across IT and OT environments, and outside of work I run a home SOC lab w
 - 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, and now DFIR-IRIS for case management
 - 🌱 I'm currently learning offensive basics (eJPT), so I can test my detections against the real thing
 - 💬 Ask me about tuning alerts without creating blind spots, threat hunting, or digital forensics
-- 📫 How to reach me: [LinkedIn](YOUR-LINKEDIN-URL)
+- 📫 How to reach me: [LinkedIn](https://www.linkedin.com/in/eliza-belcher/)
 
 
 ---
