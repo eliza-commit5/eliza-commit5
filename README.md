@@ -26,6 +26,35 @@ Write-ups from my lab, with the identifying details removed. Each one covers wha
 **Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Velociraptor (live response and hunting) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
 
 ---
+How the lab fits together
+```mermaid
+flowchart LR
+    subgraph EP["Windows endpoints (4)"]
+        S["Sysmon + Wazuh agent"]
+        VC["Velociraptor client"]
+    end
+    subgraph SIEM["SIEM server (Ubuntu, Docker)"]
+        W["Wazuh manager<br/>detections, tuning,<br/>vulnerability management"]
+        V["Velociraptor server<br/>live response and hunts"]
+        H["Heartbeat<br/>checks Wazuh every 5 min"]
+    end
+    subgraph CM["Case management server (Ubuntu, Docker)"]
+        I["DFIR-IRIS<br/>alert queue and cases"]
+    end
+    D["Discord<br/>level 10+, pushed to phone"]
+    HC["Health check service<br/>alerts if Wazuh goes quiet"]
+    T["Deception tokens<br/>fake keys, files and command traps"]
+    CA["Canary alerts<br/>sent off-box"]
+
+    S -->|logs| W
+    VC <-->|live response| V
+    W -->|level 10+| D
+    W -->|level 12+| I
+    V -.->|evidence| I
+    H --> HC
+    T -->|direct, off-box | CA
+```
+---
 
 ## Detection engineering and threat hunting
 
