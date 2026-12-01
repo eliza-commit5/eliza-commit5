@@ -1,16 +1,55 @@
 ## Hi there 👋
 
-<!--
-**eliza-commit5/eliza-commit5** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+# My name is Eliza
 
-Here are some ideas to get you started:
+Im a **Cybersecurity Analyst** focused on building SIEMs, detection engineering, threat intelligence, threat hunting and digital forensics.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+I work across IT and OT environments, and outside of work I run a home SOC lab where I build, test and tune detections end to end: from raw Sysmon telemetry, to an alert on my phone, to an investigation with evidence and a written verdict.
+
+- 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, and now DFIR-IRIS for case management
+- 🌱 I'm currently learning offensive basics (eJPT), so I can test my detections against the real thing
+- 💬 Ask me about tuning alerts without creating blind spots, threat hunting, or digital forensics
+- 📫 How to reach me: [LinkedIn](YOUR-LINKEDIN-URL)
+
+
+---
+
+## Home SOC lab series
+
+Write-ups from my lab, with the identifying details removed. Each one covers what I built, how I tested it, and what I'd take into a production SOC.
+
+| Write-up | What it covers |
+| --- | --- |
+| [Wazuh Alert Tuning: Method and Case Studies](https://github.com/eliza-commit5/Wazuh-Alert-Tuning-Method-and-Case-Studies/blob/main/README.md) | Cutting alert noise without creating blind spots: an evidence-first tuning method, six real investigations, and why total alert volume is the wrong metric |
+| DFIR-IRIS Case Management Workflow | *In progress:* routing high-severity alerts into case management, with evidence from live response attached to every verdict |
+
+**Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Velociraptor (live response and hunting) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
+
+---
+
+## Detection engineering and threat hunting
+
+- **Detections:** Splunk SPL and Microsoft Defender KQL hunting queries
+- **YARA:** rules written from public reporting on APT35
+- **Hunts:** NTLM credential leakage through Windows Search, plus other hypothesis-driven hunts
+- **Threat intelligence:** sector-focused CTI briefings
+
+## Digital forensics
+
+- Disk and file-system analysis: MBR/VBR parsing, deleted file recovery, timestamp analysis
+- BitLocker recovery key carving
+- Case analysis with Forensic Explorer
+
+---
+
+## Certifications
+
+CFCE (IACIS) · eCTHP · CySA+ · Security+
+
+*Currently working on:* eJPT
+
+**Education:** B.S. Cybersecurity · A.S. Cyber Defense
+
+## Tools
+
+Wazuh · Splunk · Microsoft Defender XDR · Velociraptor · Sysmon · Darktrace · Rapid7 InsightIDR · KQL · SPL · YARA · Wireshark · Forensic Explorer · Docker · Linux
