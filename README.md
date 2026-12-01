@@ -6,7 +6,7 @@ Im a **Cybersecurity Analyst** focused on building SIEMs, detection engineering,
 
 I work across IT and OT environments and outside of work I run a home SOC lab where I build, test and tune detections end to end. From raw Sysmon telemetry, to an alert on my phone, to an investigation with evidence and a written verdict.
 
-- 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, DFIR-IRIS for case management, and Action1 for automated patching.
+- 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, DFIR-IRIS for case management, developing open source tools for Private Investigators, and Action1 for automated patching.
 - 🌱 I'm currently learning offensive basics (eJPT), so I can test my detections against the real thing
 - 💬 Ask me about tuning alerts without creating blind spots, threat hunting, or digital forensics
 - 📫 How to reach me: [LinkedIn](https://www.linkedin.com/in/eliza-belcher/)
