@@ -21,7 +21,7 @@ Write-ups from my lab, with the identifying details removed. Each one covers wha
 | Write-up | What it covers |
 | --- | --- |
 | [Wazuh Alert Tuning: Method and Case Studies](https://github.com/eliza-commit5/Wazuh-Alert-Tuning-Method-and-Case-Studies/blob/main/README.md) | Cutting alert noise without creating blind spots: an evidence-first tuning method, six real investigations, and why total alert volume is the wrong metric |
-| DFIR-IRIS Case Management Workflow | *In progress:* routing high-severity alerts into case management, with evidence from live response attached to every verdict |
+| DFIR-IRIS Case Management Workflow | High-severity Wazuh alerts now route into a case management platform through a custom integration with evidence from live response attached to every verdict |
 
 **Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Velociraptor (live response and hunting) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
 
