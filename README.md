@@ -26,7 +26,7 @@ Write-ups from my lab, with the identifying details removed. Each one covers wha
 **Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Velociraptor (live response and hunting) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
 
 ---
-How the lab fits together
+How the lab fits together so far
 ```mermaid
 flowchart LR
     subgraph EP["Windows endpoints (4)"]
