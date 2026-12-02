@@ -4,7 +4,7 @@
 
 I'm a **Cybersecurity Analyst** focused on building SIEMs, detection engineering, threat intelligence, threat hunting, vulnerability management, and digital forensics. I'm also a licensed Private Investigator in Tennessee where my technical background does a lot of the heavy lifting, especially in the OSINT realm 🧙‍♀️.
 
-I work across IT and OT environments and outside of work I run a home SOC lab where I build, test and tune detections end to end. From raw Sysmon telemetry, to an alert on my phone, to an investigation with evidence and a written verdict.
+I work across IT and OT environments and outside of work I run a home SOC lab where I build, test and tune detections end to end.
 
 - 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, DFIR-IRIS for case management, Action1 for automated patching, and developing open source tools for Private Investigators
 - 🧪 I'm currently building an isolated **malware detonation range** to practice incident response on real samples and publish the write-ups and detections
