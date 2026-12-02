@@ -66,7 +66,7 @@ flowchart LR
 
 An isolated, single-box enterprise range for detonating real malware and working the full incident response lifecycle: detection, scoping, timeline, containment, root cause. Every detonation becomes a public write-up with ATT&CK mapping, defanged IOCs, and Sigma / KQL / SPL detections.
 
-**Repo:** [Cyber-DFIR-Range-Under-Construction](https://github.com/eliza-commit5/Cyber-DFIR-Range-Under-Construction) · **Status:** Phase 0 (hardware prep)
+**Repo:** [Cyber-DFIR-Range-Under-Construction](https://github.com/eliza-commit5/Cyber-DFIR-Range-Under-Construction) · **Status:** Phase 0 (hardware & architecture prep)
 
 **Range stack:** Proxmox VE · Windows Server 2022 Core (AD DS) · Windows 10 LTSC · REMnux + INetSim · Sysmon · Velociraptor offline collection
 
