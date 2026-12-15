@@ -8,7 +8,7 @@ I work across IT and OT environments and outside of work I run a home SOC lab wh
 
 - 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, DFIR-IRIS for case management, Action1 for automated patching, and developing open source tools for Private Investigators
 - 🧪 I'm currently building an isolated **malware detonation range** to practice incident response on real samples and publish the write-ups and detections
-- 🌱 I'm currently learning offensive basics (eJPT), so I can test my detections against the real thing
+- 🌱 I'm currently learning offensive tactics, so I can test my detections against the real thing
 - 💬 Ask me about tuning alerts without creating blind spots, threat hunting, or digital forensics
 - 📫 How to reach me: [LinkedIn](https://www.linkedin.com/in/eliza-belcher/)
 
@@ -130,9 +130,9 @@ flowchart LR
 
 ## Certifications
 
-CFCE (IACIS) · eCTHP · CySA+ · Security+
+CFCE (IACIS) · eCTHP · CySA+ · Security+ · eJPT
 
-*Currently working on:* eJPT
+*Currently working on:* CISSP
 
 **Education:** B.S. Cybersecurity · A.S. Cyber Defense
 
