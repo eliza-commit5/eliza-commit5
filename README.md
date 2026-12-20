@@ -24,41 +24,62 @@ Write-ups from my lab, with the identifying details removed. Each one covers wha
 | [Wazuh Alert Tuning: Method and Case Studies](https://github.com/eliza-commit5/Wazuh-Alert-Tuning-Method-and-Case-Studies/blob/main/README.md) | Cutting alert noise without creating blind spots: an evidence-first tuning method, six real investigations, and why total alert volume is the wrong metric |
 | DFIR-IRIS Case Management Workflow | High-severity Wazuh alerts now route into a case management platform through a custom integration with evidence from live response attached to every verdict |
 | Action1 Automated Patch Management | OS and third-party updates pushed to every Windows, Mac, and Linux endpoint on a daily update ring, with results checked against Wazuh vulnerability detection |
+| MISP Threat Intelligence Pipeline | Public threat feeds matched against live DNS lookups and network connections in Wazuh, with MISP context added before the alert reaches my phone |
 
-**Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Velociraptor (live response and hunting) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
+**Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Velociraptor (live response and hunting) · MISP (threat intelligence) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
 
 How the lab fits together so far
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "step"}}}%%
 flowchart LR
-    subgraph EP["Windows endpoints (4)"]
-        S["Sysmon + Wazuh agent"]
-        VC["Velociraptor client"]
-        A1["Action1 agent"]
-    end
-    subgraph SIEM["SIEM server (Ubuntu, Docker)"]
-        W["Wazuh manager<br/>detections, tuning,<br/>vulnerability management"]
-        V["Velociraptor server<br/>live response and hunts"]
-        H["Heartbeat<br/>checks Wazuh every 5 min"]
-    end
-    subgraph CM["Case management server (Ubuntu, Docker)"]
-        I["DFIR-IRIS<br/>alert queue and cases"]
-    end
-    P["Action1 (cloud)<br/>OS + third-party patching"]
-    D["Discord<br/>level 10+, pushed to phone"]
-    HC["Health check service<br/>alerts if Wazuh goes quiet"]
-    T["Deception tokens<br/>fake keys, files and command traps"]
-    CA["Canary alerts<br/>sent off-box"]
+    TOKENS["Deception tokens<br/>fake keys, files and<br/>command traps"]
+    ACTION1["Action1 (cloud)<br/>OS + third-party<br/>patching"]
+    FEEDS["Public threat feeds<br/>bad IPs and domains"]
+    CANARY["Canary alerts<br/>sent off-box"]
 
-    S -->|logs| W
-    VC <-->|live response| V
-    W -->|level 10+| D
-    W -->|level 12+| I
-    V -.->|evidence| I
-    H --> HC
-    T -->|direct, off-box| CA
-    P -->|daily patching| A1
+    subgraph WIN["Windows endpoints (4)"]
+        A1AGENT["Action1 agent"]
+        VCLIENT["Velociraptor client"]
+        SYSMON["Sysmon +<br/>Wazuh agent"]
+    end
+
+    subgraph CTI["Threat intel server (Ubuntu, Docker)"]
+        MISP["MISP<br/>indicators and context"]
+    end
+
+    subgraph SIEM["SIEM server (Ubuntu, Docker)"]
+        VSERVER["Velociraptor server<br/>live response and hunts"]
+        WAZUH["Wazuh manager<br/>detections, tuning,<br/>intel matching,<br/>vulnerability management"]
+        HEART["Heartbeat<br/>checks Wazuh<br/>every 5 min"]
+    end
+
+    subgraph CASE["Case management server (Ubuntu, Docker)"]
+        IRIS["DFIR-IRIS<br/>alert queue and cases"]
+    end
+
+    DISCORD["Discord<br/>level 10+,<br/>pushed to phone"]
+    HEALTH["Health check service<br/>alerts if Wazuh<br/>goes quiet"]
+
+    TOKENS -->|direct| CANARY
+    ACTION1 -->|patching| A1AGENT
+    FEEDS -->|daily| MISP
+    VCLIENT <-->|live response| VSERVER
+    SYSMON -->|logs| WAZUH
+    MISP <-->|intel| WAZUH
+    VSERVER -.->|evidence| IRIS
+    WAZUH -->|level 12+| IRIS
+    WAZUH -->|level 10+| DISCORD
+    HEART --> HEALTH
 ```
+---
+### From a bad domain to an alert on my phone
+
+1. **Collect:** MISP pulls public threat feeds every day. Four times a day, a script copies recent bad IPs and domains into Wazuh and filters out known-good services.
+2. **Detect:** A PC looks up a domain. Sysmon records it and the Wazuh agent sends it to the SIEM.
+3. **Match:** Wazuh checks the domain against the list. A match on its own is only recorded, not alerted.
+4. **Enrich:** A custom integration asks MISP what the indicator is and which report it came from.
+5. **Alert:** Wazuh raises a high-severity alert with that context, pushes it to my phone through Discord, and opens it in DFIR-IRIS for triage.
 
 ---
 
@@ -115,10 +136,10 @@ flowchart LR
 
 ## Detection engineering and threat hunting
 
-- **Detections:** Splunk SPL and Microsoft Defender KQL hunting queries
+- **Detections:** Splunk SPL and Microsoft Defender KQL hunting queries, plus custom Wazuh rules mapped to Sysmon events
 - **YARA:** rules written from public reporting on APT35
 - **Hunts:** NTLM credential leakage through Windows Search, plus other hypothesis-driven hunts
-- **Threat intelligence:** sector-focused CTI briefings
+- **Threat intelligence:** sector-focused CTI briefings and a MISP pipeline that matches public threat feeds against live endpoint activity
 
 ## Digital forensics
 
@@ -138,4 +159,4 @@ CFCE (IACIS) · eCTHP · CySA+ · Security+ · eJPT
 
 ## Tools
 
-Wazuh · DFIR-IRIS · Action1 · Splunk · Microsoft Defender XDR · Velociraptor · Sysmon · Darktrace · Rapid7 InsightIDR · KQL · SPL · YARA · Wireshark · Forensic Explorer · Proxmox · REMnux · Docker · Linux
+Wazuh · MISP · DFIR-IRIS · Action1 · Splunk · Microsoft Defender XDR · Velociraptor · Sysmon · Darktrace · Rapid7 InsightIDR · KQL · SPL · YARA · Wireshark · Forensic Explorer · Proxmox · REMnux · Docker · Linux
