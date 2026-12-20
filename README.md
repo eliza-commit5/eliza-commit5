@@ -24,7 +24,7 @@ Write-ups from my lab, with the identifying details removed. Each one covers wha
 | [Wazuh Alert Tuning: Method and Case Studies](https://github.com/eliza-commit5/Wazuh-Alert-Tuning-Method-and-Case-Studies/blob/main/README.md) | Cutting alert noise without creating blind spots: an evidence-first tuning method, six real investigations, and why total alert volume is the wrong metric |
 | DFIR-IRIS Case Management Workflow | High-severity Wazuh alerts now route into a case management platform through a custom integration with evidence from live response attached to every verdict |
 | Action1 Automated Patch Management | OS and third-party updates pushed to every Windows, Mac, and Linux endpoint on a daily update ring, with results checked against Wazuh vulnerability detection |
-| MISP Threat Intelligence Pipeline | Public threat feeds matched against live DNS lookups and network connections in Wazuh, with MISP context added before the alert reaches my phone |
+| [MISP Threat Intelligence Pipeline](https://github.com/eliza-commit5/MISP-Threat-Intelligence-Pipeline) | Public threat feeds matched against live DNS lookups and network connections in Wazuh, with MISP context added before the alert reaches my phone |
 
 **Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Velociraptor (live response and hunting) · MISP (threat intelligence) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
 
