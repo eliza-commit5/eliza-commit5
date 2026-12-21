@@ -31,7 +31,7 @@ Write-ups from my lab, with the identifying details removed. Each one covers wha
 How the lab fits together so far
 
 ```mermaid
-%%{init: {"flowchart": {"curve": "step"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#1f4e79", "primaryTextColor": "#ffffff", "primaryBorderColor": "#6cb6ff", "lineColor": "#4a90d9", "clusterBkg": "#13263a", "clusterBorder": "#3b6ea5", "titleColor": "#cfe6ff", "edgeLabelBackground": "#13263a", "textColor": "#cfe6ff"}, "flowchart": {"curve": "step"}}}%%
 flowchart LR
     TOKENS["Deception tokens<br/>fake keys, files and<br/>command traps"]
     ACTION1["Action1 (cloud)<br/>OS + third-party<br/>patching"]
@@ -72,6 +72,7 @@ flowchart LR
     WAZUH -->|level 10+| DISCORD
     HEART --> HEALTH
 ```
+
 ---
 ### From a bad domain to an alert on my phone
 
@@ -94,6 +95,7 @@ An isolated, single-box enterprise range for detonating real malware and working
 Range architecture
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#1f4e79", "primaryTextColor": "#ffffff", "primaryBorderColor": "#6cb6ff", "lineColor": "#4a90d9", "clusterBkg": "#13263a", "clusterBorder": "#3b6ea5", "titleColor": "#cfe6ff", "edgeLabelBackground": "#13263a", "textColor": "#cfe6ff"}, "flowchart": {"curve": "step"}}}%%
 flowchart LR
     DESK["Analyst desktop<br/>Proxmox UI + offline analysis"]
 
@@ -118,10 +120,10 @@ flowchart LR
     CAP -.->|"PCAP"| DESK
     LAB --x|"no route"| DESK
 ```
-
 Detonation workflow
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#1f4e79", "primaryTextColor": "#ffffff", "primaryBorderColor": "#6cb6ff", "lineColor": "#4a90d9", "clusterBkg": "#13263a", "clusterBorder": "#3b6ea5", "titleColor": "#cfe6ff", "edgeLabelBackground": "#13263a", "textColor": "#cfe6ff"}, "flowchart": {"curve": "step"}}}%%
 flowchart LR
     A["Clean snapshot"] --> B["Start capture"]
     B --> C["Detonate as<br/>domain user"]
@@ -131,7 +133,6 @@ flowchart LR
     F --> G["Investigate"]
     G --> H["Write-up +<br/>detections"]
 ```
-
 ---
 
 ## Detection engineering and threat hunting
