@@ -2,14 +2,15 @@
 
 # My name is Eliza
 
-I'm a **Cybersecurity Analyst** focused on building SIEMs, detection engineering, threat intelligence, threat hunting, vulnerability management, and digital forensics. I'm also a licensed Private Investigator in Tennessee where my technical background does a lot of the heavy lifting, especially in the OSINT realm 🧙‍♀️.
+I'm a **Cybersecurity Analyst** focused on incident response, building SIEMs, detection engineering, threat intelligence, threat hunting, vulnerability management, and digital forensics. I'm also a licensed Private Investigator in Tennessee where my technical background does a lot of the heavy lifting, especially in the OSINT realm 🧙‍♀️.
 
 I work across IT and OT environments and outside of work I run a home SOC lab where I build, test and tune detections end to end.
 
-- 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, DFIR-IRIS for case management, Action1 for automated patching, and developing open source tools for Private Investigators
+- 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, MISP for threat intelligence, DFIR-IRIS for case management, Action1 for automated patching, and developing open source tools for Private Investigators
 - 🧪 I'm currently building an isolated **malware detonation range** to practice incident response on real samples and publish the write-ups and detections
 - 🌱 I'm currently learning offensive tactics, so I can test my detections against the real thing
-- 💬 Ask me about tuning alerts without creating blind spots, threat hunting, or digital forensics
+- 🚨 I'm currently writing up full incident response reports from exercises I've led as technical lead
+- 💬 Ask me about incident response, tuning alerts without creating blind spots, threat hunting, or digital forensics
 - 📫 How to reach me: [LinkedIn](https://www.linkedin.com/in/eliza-belcher/)
 
 
@@ -24,9 +25,10 @@ Write-ups from my lab, with the identifying details removed. Each one covers wha
 | [Wazuh Alert Tuning: Method and Case Studies](https://github.com/eliza-commit5/Wazuh-Alert-Tuning-Method-and-Case-Studies/blob/main/README.md) | Cutting alert noise without creating blind spots: an evidence-first tuning method, six real investigations, and why total alert volume is the wrong metric |
 | DFIR-IRIS Case Management Workflow | High-severity Wazuh alerts now route into a case management platform through a custom integration with evidence from live response attached to every verdict |
 | Action1 Automated Patch Management | OS and third-party updates pushed to every Windows, Mac, and Linux endpoint on a daily update ring, with results checked against Wazuh vulnerability detection |
-| [MISP Threat Intelligence Pipeline](https://github.com/eliza-commit5/MISP-Threat-Intelligence-Pipeline) | Public threat feeds matched against live DNS lookups and network connections in Wazuh, with MISP context added before the alert reaches my phone |
+| [MISP Threat Intelligence Pipeline](https://github.com/eliza-commit5/MISP-Threat-Intelligence-Pipeline) | Public threat feeds matched against live DNS lookups, network connections and file hashes in Wazuh, with MISP context added before the alert reaches my phone. Microsoft Defender detections follow the same path |
+| [Incident Response Case Reports](https://github.com/eliza-commit5/Incident-Response-Case-Reports/blob/main/README.md) | Full IR reports from exercises I led as technical lead: timelines, scope, decision logs, root cause, ATT&CK mapping and lessons learned, including what I missed. Fictional organizations and data |
 
-**Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Velociraptor (live response and hunting) · MISP (threat intelligence) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
+**Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Microsoft Defender · Velociraptor (live response and hunting) · MISP (threat intelligence) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
 
 How the lab fits together so far
 
@@ -35,13 +37,13 @@ How the lab fits together so far
 flowchart LR
     TOKENS["Deception tokens<br/>fake keys, files and<br/>command traps"]
     ACTION1["Action1 (cloud)<br/>OS + third-party<br/>patching"]
-    FEEDS["Public threat feeds<br/>bad IPs and domains"]
+    FEEDS["Public threat feeds<br/>bad IPs, domains<br/>and file hashes"]
     CANARY["Canary alerts<br/>sent off-box"]
 
     subgraph WIN["Windows endpoints (4)"]
         A1AGENT["Action1 agent"]
         VCLIENT["Velociraptor client"]
-        SYSMON["Sysmon +<br/>Wazuh agent"]
+        SYSMON["Sysmon, Defender +<br/>Wazuh agent"]
     end
 
     subgraph CTI["Threat intel server (Ubuntu, Docker)"]
@@ -74,11 +76,11 @@ flowchart LR
 ```
 
 ---
-### From a bad domain to an alert on my phone
+### From a bad indicator to an alert on my phone
 
-1. **Collect:** MISP pulls public threat feeds every day. Four times a day, a script copies recent bad IPs and domains into Wazuh and filters out known-good services.
-2. **Detect:** A PC looks up a domain. Sysmon records it and the Wazuh agent sends it to the SIEM.
-3. **Match:** Wazuh checks the domain against the list. A match on its own is only recorded, not alerted.
+1. **Collect:** MISP pulls public threat feeds every day. Four times a day, a script copies recent bad IPs, domains and file hashes into Wazuh and filters out known-good services.
+2. **Detect:** A PC looks up a domain, connects out, runs a program or downloads a file. Sysmon records it and the Wazuh agent sends it to the SIEM.
+3. **Match:** Wazuh checks the domain, IP or file hash against the list. A match on its own is only recorded, not alerted.
 4. **Enrich:** A custom integration asks MISP what the indicator is and which report it came from.
 5. **Alert:** Wazuh raises a high-severity alert with that context, pushes it to my phone through Discord, and opens it in DFIR-IRIS for triage.
 
