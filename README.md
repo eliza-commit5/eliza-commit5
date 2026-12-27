@@ -26,7 +26,7 @@ Write-ups from my lab, with the identifying details removed. Each one covers wha
 | DFIR-IRIS Case Management Workflow | High-severity Wazuh alerts now route into a case management platform through a custom integration with evidence from live response attached to every verdict |
 | Action1 Automated Patch Management | OS and third-party updates pushed to every Windows, Mac, and Linux endpoint on a daily update ring, with results checked against Wazuh vulnerability detection |
 | [MISP Threat Intelligence Pipeline](https://github.com/eliza-commit5/MISP-Threat-Intelligence-Pipeline) | Public threat feeds matched against live DNS lookups, network connections and file hashes in Wazuh, with MISP context added before the alert reaches my phone. Microsoft Defender detections follow the same path |
-| [Incident Response Case Reports](https://github.com/eliza-commit5/Incident-Response-Case-Reports/blob/main/README.md) | Full IR reports from exercises I led as technical lead: timelines, scope, decision logs, root cause, ATT&CK mapping and lessons learned, including what I missed. Fictional organizations and data |
+| [Incident Response Case Reports - Technical Lead](https://github.com/eliza-commit5/Incident-Response-Case-Reports/blob/main/README.md) | Full IR reports from exercises I led as technical lead: timelines, scope, decision logs, root cause, ATT&CK mapping and lessons learned, including what I missed. Fictional organizations and data |
 
 **Lab stack:** Wazuh (SIEM/XDR) · Sysmon · Microsoft Defender · Velociraptor (live response and hunting) · MISP (threat intelligence) · DFIR-IRIS (case management) · deception tokens · Docker on Ubuntu Server
 
