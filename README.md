@@ -90,7 +90,7 @@ flowchart LR
 
 An isolated, single-box enterprise range for detonating real malware and working the full incident response lifecycle: detection, scoping, timeline, containment, root cause. A free 96 GB rack server let it grow into a **self-contained, agent-vs-agent purple-team range** — offensive AI agents attack the lab, an in-range SIEM alerts in real time, and an air-gapped local-model SOC agent triages what it sees (read-only; I approve every step). Everything runs on local models, so nothing leaves the box. Every run becomes a public write-up with ATT&CK mapping, defanged IOCs, and Sigma / KQL / SPL detections.
 
-**Repo:** [Cyber-DFIR-Range-Under-Construction](https://github.com/eliza-commit5/Cyber-DFIR-Range-Under-Construction) · **Status:** Phase 0 (hardware secured — Dell R720xd, 96 GB — architecture redesign in progress)
+**Repo:** [AI Assisted SOC/Cyber-DFIR-Range](https://github.com/eliza-commit5/Cyber-DFIR-Range-Under-Construction) · **Status:** Phase 0 (hardware secured — Dell R720xd, 96 GB — architecture redesign in progress)
 
 **Range stack:** Proxmox VE · GOAD-Light (AD) · Windows Server 2022 Core · Windows 10 LTSC · REMnux + INetSim · Security Onion (Suricata · Zeek · Elastic) · Sysmon · Velociraptor · offensive AI agents (red) + local-model SOC agent (blue) — fully air-gapped, no internet after setup
 
