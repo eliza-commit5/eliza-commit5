@@ -1,4 +1,4 @@
-## Hey there 👋## Hey there 👋
+## Hey there 👋
 
 # My name is Eliza
 
