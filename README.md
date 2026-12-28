@@ -6,11 +6,11 @@ I'm a **Cybersecurity Analyst** focused on incident response, building SIEMs, de
 
 I work across IT and OT environments and outside of work I run a home SOC lab where I build, test and tune detections end to end.
 
-- 🔭 I'm currently working on a home SOC lab: Wazuh, Velociraptor, MISP for threat intelligence, DFIR-IRIS for case management, Action1 for automated patching, and developing open source tools for Private Investigators
-- 🧪 I'm currently building an isolated **malware detonation range** to practice incident response on real samples and publish the write-ups and detections
-- 🌱 I'm currently learning offensive tactics, so I can test my detections against the real thing
-- 🚨 I'm currently writing up full incident response reports from exercises I've led as technical lead
-- 💬 Ask me about incident response, tuning alerts without creating blind spots, threat hunting, or digital forensics
+- 🔭 I'm working on a home SOC lab: Wazuh, Velociraptor, MISP for threat intelligence, DFIR-IRIS for case management, Action1 for automated patching, and developing open source tools for Private Investigators
+- 🧪 🚧 **Currently building:** [AI-Assisted SOC Range](https://github.com/eliza-commit5/AI-Assisted-SOC-Range) — an air-gapped, agent-vs-agent range where AI attacks, an AI SOC agent triages, and every run ships ATT&CK-mapped detections.
+- 🌱 Learning offensive tactics so I can test my detections against the real thing and get a closer feel for how attacks actually move through a network
+- 🚨 Writing up full incident-response reports from simulated exercises I've led as technical lead — timelines, scope, root cause, and ATT&CK mapping
+- 💬 Ask me about incident response, detection engineering, threat hunting, building AI assisted SOC ecosystems, or digital forensics
 - 📫 How to reach me: [LinkedIn](https://www.linkedin.com/in/eliza-belcher/)
 
 
