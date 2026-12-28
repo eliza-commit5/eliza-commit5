@@ -88,11 +88,11 @@ flowchart LR
 
 ## 🚧 Cyber DFIR Range (under construction)
 
-An isolated, single-box enterprise range for detonating real malware and working the full incident response lifecycle: detection, scoping, timeline, containment, root cause. Every detonation becomes a public write-up with ATT&CK mapping, defanged IOCs, and Sigma / KQL / SPL detections.
+An isolated, single-box enterprise range for detonating real malware and working the full incident response lifecycle: detection, scoping, timeline, containment, root cause. A free 96 GB rack server let it grow into a **self-contained agentic SOC** — an in-range SIEM alerts on the detonation in real time, and an air-gapped local-model agent triages what it sees (read-only; I approve every step). Every detonation becomes a public write-up with ATT&CK mapping, defanged IOCs, and Sigma / KQL / SPL detections.
 
-**Repo:** [Cyber-DFIR-Range-Under-Construction](https://github.com/eliza-commit5/Cyber-DFIR-Range-Under-Construction) · **Status:** Phase 0 (hardware & architecture prep)
+**Repo:** [Cyber-DFIR-Range-Under-Construction](https://github.com/eliza-commit5/Cyber-DFIR-Range-Under-Construction) · **Status:** Phase 0 (hardware secured — Dell R720xd, 96 GB — architecture redesign in progress)
 
-**Range stack:** Proxmox VE · Windows Server 2022 Core (AD DS) · Windows 10 LTSC · REMnux + INetSim · Sysmon · Velociraptor offline collection
+**Range stack:** Proxmox VE · GOAD-Light (AD) · Windows Server 2022 Core · Windows 10 LTSC · REMnux + INetSim · Security Onion (Suricata · Zeek · Elastic) · Sysmon · Velociraptor · local-model SOC agent — fully air-gapped, no internet after setup
 
 Range architecture
 
@@ -101,39 +101,44 @@ Range architecture
 flowchart LR
     DESK["Analyst desktop<br/>Proxmox UI + offline analysis"]
 
-    subgraph HOST["Proxmox VE host"]
+    subgraph HOST["Proxmox VE host · Dell R720xd · 96 GB"]
         MGMT["vmbr0 · management only"]
         subgraph LAB["vmbr1 · isolated lab · no uplink"]
             GW["GW01 · REMnux<br/>INetSim fake internet"]
             DC["DC01 · Server 2022 Core<br/>AD DS + DNS · range.lab"]
+            SRV["SRV02 · member server<br/>GOAD-Light"]
             WS["WS01 · Windows 10<br/>Sysmon · detonation target"]
+            SO["Security Onion<br/>Suricata · Zeek · Elastic<br/>in-range SIEM + Cases"]
+            AGENT["SOC agent<br/>local model · read-only"]
         end
         EVD[("Evidence disk<br/>Velociraptor collection")]
-        CAP["Host packet capture<br/>on vmbr1"]
     end
 
     DESK -->|"HTTPS :8006"| MGMT
     WS -->|"Kerberos / LDAP / DNS"| DC
+    SRV --> DC
     WS -->|"HTTP/S + C2 attempts"| GW
     DC -->|"DNS forwarder"| GW
+    WS -.->|"Elastic Agent + Sysmon"| SO
+    DC -.->|"Elastic Agent + Sysmon"| SO
+    SO -.->|"alerts"| AGENT
     WS -.->|"post-detonation"| EVD
-    LAB -.-> CAP
     EVD -.->|"read-only export"| DESK
-    CAP -.->|"PCAP"| DESK
-    LAB --x|"no route"| DESK
+    LAB --x|"no route / no internet"| DESK
 ```
-Detonation workflow
+Detonation + detection workflow
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#1f4e79", "primaryTextColor": "#ffffff", "primaryBorderColor": "#6cb6ff", "lineColor": "#4a90d9", "clusterBkg": "#13263a", "clusterBorder": "#3b6ea5", "titleColor": "#cfe6ff", "edgeLabelBackground": "#13263a", "textColor": "#cfe6ff"}, "flowchart": {"curve": "step"}}}%%
 flowchart LR
-    A["Clean snapshot"] --> B["Start capture"]
+    A["Clean snapshot"] --> B["Start capture<br/>Security Onion + PCAP"]
     B --> C["Detonate as<br/>domain user"]
-    C --> D["Collect evidence"]
-    D --> E["Shut down +<br/>extract via host"]
+    C --> D["Watch live alerts<br/>in Security Onion"]
+    D --> E["Collect evidence"]
     E --> F["Roll back<br/>all VMs"]
-    F --> G["Investigate"]
-    G --> H["Write-up +<br/>detections"]
+    F --> G["Agent drafts triage<br/>+ detections (offline)"]
+    G --> H["Investigate +<br/>validate"]
+    H --> I["Write-up +<br/>detections"]
 ```
 ---
 
@@ -162,4 +167,4 @@ CFCE (IACIS) · eCTHP · CySA+ · Security+ · eJPT
 
 ## Tools
 
-Wazuh · MISP · DFIR-IRIS · Action1 · Splunk · Microsoft Defender XDR · Velociraptor · Sysmon · Darktrace · Rapid7 InsightIDR · KQL · SPL · YARA · Wireshark · Forensic Explorer · Proxmox · REMnux · Docker · Linux
+Wazuh · MISP · DFIR-IRIS · Action1 · Splunk · Microsoft Defender XDR · Velociraptor · Sysmon · Security Onion · Suricata · Zeek · Darktrace · Rapid7 InsightIDR · KQL · SPL · Sigma · YARA · Wireshark · Forensic Explorer · Proxmox · REMnux · Docker · Linux
