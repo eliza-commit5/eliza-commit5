@@ -86,7 +86,7 @@ flowchart LR
 
 ---
 
-## 🚧 Cyber DFIR Range (under construction)
+## 🚧 AI Assisted SOC/Cyber DFIR Range (under construction)
 
 An isolated, single-box enterprise range for detonating real malware and working the full incident response lifecycle: detection, scoping, timeline, containment, root cause. A free 96 GB rack server let it grow into a **self-contained, agent-vs-agent purple-team range** — offensive AI agents attack the lab, an in-range SIEM alerts in real time, and an air-gapped local-model SOC agent triages what it sees (read-only; I approve every step). Everything runs on local models, so nothing leaves the box. Every run becomes a public write-up with ATT&CK mapping, defanged IOCs, and Sigma / KQL / SPL detections.
 
