@@ -80,7 +80,7 @@ flowchart LR
 
 1. **Collect:** MISP pulls public threat feeds every day. Four times a day, a script copies recent bad IPs, domains and file hashes into Wazuh and filters out known-good services.
 2. **Detect:** A PC looks up a domain, connects out, runs a program or downloads a file. Sysmon records it and the Wazuh agent sends it to the SIEM.
-3. **Match:** Wazuh checks the domain, IP or file hash against the list. A match on its own is only recorded, not alerted.
+3. **Match:** Wazuh checks the domain, IP or file hash against the list. A match is logged quietly first, then looked up in MISP and sent to Discord and IRIS as a level 12 alert, usually within seconds.
 4. **Enrich:** A custom integration asks MISP what the indicator is and which report it came from.
 5. **Alert:** Wazuh raises a high-severity alert with that context, pushes it to my phone through Discord, and opens it in DFIR-IRIS for triage.
 
